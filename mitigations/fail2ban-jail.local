@@ -1,0 +1,33 @@
+# ==============================================================================
+# Exemplo de configuração /etc/fail2ban/jail.local
+# Proteção contra força bruta em serviços FTP, HTTP e SSH
+# ==============================================================================
+
+[DEFAULT]
+# Tempo de banimento (15 minutos)
+bantime = 15m
+# Janela de tempo para contabilizar falhas
+findtime = 10m
+# Máximo de tentativas antes do bloqueio
+maxretry = 5
+# Ignorar loopback
+ignoreip = 127.0.0.1/8 ::1
+
+[vsftpd]
+enabled = true
+port    = ftp,ftp-data,ftps,ftps-data
+logpath = /var/log/vsftpd.log
+maxretry = 3
+bantime = 30m
+
+[sshd]
+enabled = true
+port    = ssh
+logpath = /var/log/auth.log
+maxretry = 4
+
+[apache-auth]
+enabled = true
+port    = http,https
+logpath = /var/log/apache2/*error.log
+maxretry = 5

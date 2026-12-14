@@ -1,0 +1,6 @@
+# Arquivos temporários e saídas de execução local
+*.log
+smb_enum_output.txt
+medusa.log
+.DS_Store
+Thumbs.db
